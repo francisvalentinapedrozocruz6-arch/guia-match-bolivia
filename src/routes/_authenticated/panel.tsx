@@ -70,7 +70,7 @@ function TouristPanel() {
   });
   const cancel = async (id: string) => {
     const { error } = await supabase.from("bookings").update({ status: "cancelled" }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Reserva cancelada");
     qc.invalidateQueries({ queryKey: ["my-bookings"] });
   };
@@ -101,7 +101,7 @@ function TouristPanel() {
                 {(b.status === "pending" || b.status === "accepted") && (
                   <Button size="sm" variant="outline" onClick={() => cancel(b.id)}>Cancelar</Button>
                 )}
-                {b.status === "completed" && (b.reviews?.length ? (
+                {b.status === "completed" && (b.reviews ? (
                   <span className="text-sm text-success">✓ Reseña enviada</span>
                 ) : (
                   <ReviewForm bookingId={b.id} guideId={b.guide_id} />
@@ -124,7 +124,7 @@ function ReviewForm({ bookingId, guideId }: { bookingId: string; guideId: string
   if (!open) return <Button size="sm" variant="warm" onClick={() => setOpen(true)}>Dejar reseña</Button>;
   const send = async () => {
     const { error } = await supabase.from("reviews").insert({ booking_id: bookingId, guide_id: guideId, tourist_id: session!.user.id, rating, comment: comment.trim().slice(0, 1000) });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("¡Gracias por tu reseña!");
     qc.invalidateQueries();
   };
@@ -184,7 +184,7 @@ function GuideBookings({ guideId }: { guideId: string }) {
   });
   const setStatus = async (id: string, status: Booking["status"]) => {
     const { error } = await supabase.from("bookings").update({ status }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success(`Reserva ${STATUS_LABEL[status].toLowerCase()}`);
     qc.invalidateQueries({ queryKey: ["guide-bookings"] });
   };
@@ -242,12 +242,12 @@ function ProfileForm({ guide, onSaved }: { guide: Guide; onSaved: () => void }) 
   const save = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const parsed = profileSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
-    if (!parsed.success) return toast.error(parsed.error.issues[0].message);
-    if (published && (!langs.length || !specs.length)) return toast.error("Elige al menos un idioma y una especialidad para publicar");
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Datos inválidos"); return; }
+    if (published && (!langs.length || !specs.length)) { toast.error("Elige al menos un idioma y una especialidad para publicar"); return; }
     setBusy(true);
     const { error } = await supabase.from("guides").update({ ...parsed.data, languages: langs, specialties: specs, published, photo_url: photo }).eq("id", guide.id);
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Perfil guardado");
     onSaved();
   };
@@ -301,7 +301,7 @@ function Gallery({ guide }: { guide: Guide }) {
     const path = await uploadImage(session!.user.id, file);
     if (!path) return;
     const { error } = await supabase.from("guide_photos").insert({ guide_id: guide.id, url: path });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     qc.invalidateQueries({ queryKey: ["gallery"] });
   };
   const remove = async (id: string, url: string) => {

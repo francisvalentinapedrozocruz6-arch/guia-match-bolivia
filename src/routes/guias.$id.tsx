@@ -111,11 +111,11 @@ function BookingForm({ guideId, price, isDemo }: { guideId: string; price: numbe
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = bookingSchema.safeParse(form);
-    if (!parsed.success) return toast.error(parsed.error.issues[0].message);
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Datos inválidos"); return; }
     setSending(true);
     const { error } = await supabase.from("bookings").insert({ ...parsed.data, guide_id: guideId, tourist_id: session!.user.id });
     setSending(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Solicitud enviada. El guía te responderá pronto.");
     setForm({ ...form, message: "" });
   };

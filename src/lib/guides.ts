@@ -31,7 +31,7 @@ export async function signedUrl(ref: string): Promise<string | null> {
   return data?.signedUrl ?? null;
 }
 
-export type GuideFilters = { q?: string; idioma?: string; tipo?: string; max?: number };
+export type GuideFilters = { q?: string | undefined; idioma?: string | undefined; tipo?: string | undefined; max?: number | undefined };
 
 export function filterGuides(guides: Guide[], f: GuideFilters): Guide[] {
   const q = f.q?.trim().toLowerCase();

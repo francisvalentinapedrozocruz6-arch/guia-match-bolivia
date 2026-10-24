@@ -57,7 +57,7 @@ function AuthPage() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
     const parsed = signUpSchema.safeParse(f);
-    if (!parsed.success) return toast.error(parsed.error.issues[0].message);
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Datos inválidos"); return; }
     setBusy(true);
     const { error } = await supabase.auth.signUp({
       email: parsed.data.email,
@@ -65,7 +65,7 @@ function AuthPage() {
       options: { emailRedirectTo: window.location.origin + "/panel", data: { full_name: parsed.data.full_name, role } },
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setSent(true);
   };
 
