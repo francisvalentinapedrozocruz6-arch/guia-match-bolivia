@@ -122,7 +122,7 @@ function BookingForm({ guideId, price, isDemo }: { guideId: string; price: numbe
 
   return (
     <div className="rounded-2xl border bg-card p-5 shadow-soft">
-      <p className="text-2xl font-bold">${price.toFixed(0)} <span className="text-base font-normal text-muted-foreground">/ hora</span></p>
+      <p className="text-2xl font-bold">Bs {price.toFixed(0)} <span className="text-base font-normal text-muted-foreground">/ hora</span></p>
       {isDemo ? (
         <p className="mt-3 rounded-lg bg-muted p-3 text-sm text-muted-foreground">Este es un perfil de demostración y no acepta reservas.</p>
       ) : !session ? (
@@ -137,7 +137,7 @@ function BookingForm({ guideId, price, isDemo }: { guideId: string; price: numbe
           </div>
           <div><Label htmlFor="h">Duración (horas)</Label><Input id="h" type="number" min={1} max={12} step={0.5} required value={form.duration_hours} onChange={(e) => setForm({ ...form, duration_hours: e.target.value })} /></div>
           <div><Label htmlFor="m">Mensaje para el guía</Label><Textarea id="m" maxLength={1000} placeholder="Cuéntale qué te gustaría conocer, cuántas personas son…" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} /></div>
-          <p className="flex items-center gap-2 text-sm text-muted-foreground"><Clock className="size-4" /> Estimado: <b className="text-foreground">${total.toFixed(0)}</b> (se acuerda y paga directamente con el guía)</p>
+          <p className="flex items-center gap-2 text-sm text-muted-foreground"><Clock className="size-4" /> Estimado: <b className="text-foreground">Bs {total.toFixed(0)}</b> (se acuerda y paga directamente con el guía)</p>
           <Button type="submit" variant="warm" className="h-11 w-full" disabled={sending}>{sending ? "Enviando…" : "Solicitar reserva"}</Button>
         </form>
       )}

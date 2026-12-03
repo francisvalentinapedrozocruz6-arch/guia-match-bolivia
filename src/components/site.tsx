@@ -109,7 +109,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
         <Photo src={guide.photo_url} alt={guide.display_name} className="size-full" />
         {guide.is_demo && <div className="absolute left-3 top-3"><DemoBadge /></div>}
         <div className="absolute bottom-3 right-3 rounded-full bg-background px-3 py-1 text-sm font-semibold">
-          ${Number(guide.price_per_hour).toFixed(0)}/h
+          Bs {Number(guide.price_per_hour).toFixed(0)}/h
         </div>
       </div>
       <div className="space-y-2 p-4">

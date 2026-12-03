@@ -51,7 +51,7 @@ function GuidesPage() {
         </select>
         <select className={sel} value={search.max ?? ""} onChange={(e) => set({ max: e.target.value ? Number(e.target.value) : undefined })} aria-label="Presupuesto">
           <option value="">Cualquier presupuesto</option>
-          {[20, 30, 40, 60].map((m) => <option key={m} value={m}>Hasta ${m}/h</option>)}
+          {[20, 30, 40, 60].map((m) => <option key={m} value={m}>Hasta Bs {m}/h</option>)}
         </select>
       </div>
       <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">

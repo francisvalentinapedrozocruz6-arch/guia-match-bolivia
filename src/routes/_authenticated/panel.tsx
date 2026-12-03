@@ -267,7 +267,7 @@ function ProfileForm({ guide, onSaved }: { guide: Guide; onSaved: () => void }) 
         <div><Label>Ciudad</Label><Input name="city" defaultValue={guide.city} maxLength={80} /></div>
         <div><Label>País</Label><Input name="country" defaultValue={guide.country} maxLength={80} /></div>
         <div className="grid grid-cols-2 gap-3">
-          <div><Label>Precio USD/h</Label><Input name="price_per_hour" type="number" min={0} defaultValue={Number(guide.price_per_hour)} /></div>
+          <div><Label>Precio Bs/h</Label><Input name="price_per_hour" type="number" min={0} defaultValue={Number(guide.price_per_hour)} /></div>
           <div><Label>Años exp.</Label><Input name="years_experience" type="number" min={0} defaultValue={guide.years_experience} /></div>
         </div>
       </div>
