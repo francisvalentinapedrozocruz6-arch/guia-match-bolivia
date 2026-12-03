@@ -27,6 +27,7 @@ export type Database = {
           tourist_id: string
           tourist_name: string
         }
+        ComputedFields: never
         Insert: {
           booking_date: string
           created_at?: string
@@ -76,6 +77,7 @@ export type Database = {
           id: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
@@ -119,6 +121,7 @@ export type Database = {
           user_id: string | null
           years_experience: number
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           city?: string
@@ -171,6 +174,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string
@@ -194,6 +198,7 @@ export type Database = {
           reviewer_name: string
           tourist_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           comment?: string
@@ -244,6 +249,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
